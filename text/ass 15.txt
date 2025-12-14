@@ -1,0 +1,27 @@
+import pandas as pd
+
+data = {
+    'Department': ['HR', 'IT', 'Finance', 'IT', 'HR', 'Finance', 'IT'],
+    'Employee': ['Alice', 'Bob', 'Charlie', 'David', 'Eva', 'Frank', 'Grace'],
+    'Salary': [50000, 60000, 55000, 65000, 52000, 70000, 62000],
+    'Bonus': [5000, 6000, 5500, 6500, 5200, 7000, 6200]
+}
+
+
+df=pd.DataFrame(data)
+
+
+grouped_salary_sum=df.groupby('Department')['Salary'].sum()
+print(grouped_salary_sum)
+
+grouped_salary_mean=df.groupby('Department')['Salary'].mean()
+print(grouped_salary_mean)
+
+salary_bonus_sum=df.groupby('Department')[['Salary','Bonus']].sum()
+print(salary_bonus_sum)
+
+salary_bonus_mean=df.groupby('Department')[['Salary','Bonus']].mean()
+print(salary_bonus_mean)
+
+employee_count=df.groupby('Department')['Employee'].count()
+print(employee_count)

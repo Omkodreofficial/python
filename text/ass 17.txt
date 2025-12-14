@@ -1,0 +1,32 @@
+import pandas as pd
+import numpy as np
+
+
+data = {
+    'Employee': ['John', 'Mia', 'Ryan', 'Sophia', 'Liam', 'Olivia'],
+    'Experience': [5, np.nan, 3, 8, np.nan, 10],
+    'Bonus': [2000, 2500, np.nan, 4000, 3500, np.nan]
+}
+
+df = pd.DataFrame(data)
+
+print("Original DataFrame with Missing Values:\n", df, "\n")
+
+
+df_filled = df.copy()
+df_filled['Experience'] = df_filled['Experience'].fillna(df_filled['Experience'].mean())
+df_filled['Bonus'] = df_filled['Bonus'].fillna(df_filled['Bonus'].median())
+
+print("DataFrame after fillna():\n", df_filled, "\n")
+
+df_dropped = df.dropna()
+print("DataFrame after dropna():\n", df_dropped, "\n")
+
+print("Aggregation Results:")
+print("Total Experience:", df_filled['Experience'].sum())
+print("Average Bonus:", df_filled['Bonus'].mean())
+print("Highest Bonus:", df_filled['Bonus'].max())
+print("Lowest Experience:", df_filled['Experience'].min())
+
+# Descriptive statistics
+print("\nDescriptive Statistics:\n", df_filled.describe())

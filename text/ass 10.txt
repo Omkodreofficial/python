@@ -1,0 +1,33 @@
+import numpy as np
+
+# Define arrays
+array1 = np.array([1, 4, 9, 16])
+array2 = np.array([2, 2, 3, 4])
+
+print("Array 1:", array1)
+print("Array 2:", array2)
+
+print("\n--- Element-wise Arithmetic Operations ---")
+
+addition_result = array1 + array2
+print("Addition:", addition_result)
+
+subtraction_result = array1 - array2
+print("Subtraction:", subtraction_result)
+
+multiplication_result = array1 * array2
+print("Multiplication:", multiplication_result)
+
+division_result = array1 / array2
+print("Division:", division_result)
+
+print("\n--- Universal Functions ---")
+
+sqrt_result = np.sqrt(array1)
+print("Square Root of Array 1:", sqrt_result)
+
+log_result = np.log(array1)
+print("Natural Logarithm of Array 1:", log_result)
+
+exp_result = np.exp(array1)
+print("Exponential of Array 1:", exp_result)

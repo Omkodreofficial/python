@@ -1,0 +1,48 @@
+
+class NegativeNumberError(Exception):
+    pass
+
+class DivisionByZeroError(Exception):
+    pass
+
+
+def read_file(filename):
+    try:
+        with open(filename, 'r') as f:
+            print("File Content:\n", f.read())
+    except FileNotFoundError:
+        print("FileNotFoundError: File not found")
+
+
+def divide(a, b):
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Inputs must be numbers")
+    if b == 0:
+        raise DivisionByZeroError("Division by zero not allowed")
+    return a / b
+
+
+def square_root(num):
+    if num < 0:
+        raise NegativeNumberError("Negative number not allowed")
+    return num ** 0.5
+
+
+try:
+    n = int(input("Enter an integer: "))
+    print("You entered:", n)
+except ValueError:
+    print("ValueError: Invalid integer input")
+
+read_file("sample.txt")
+
+
+try:
+    print("Division result:", divide(10, 0))
+except (TypeError, DivisionByZeroError) as e:
+    print("Error:", e)
+
+try:
+    print("Square root:", square_root(-9))
+except NegativeNumberError as e:
+    print("Custom Error:", e)

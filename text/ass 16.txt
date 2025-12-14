@@ -1,0 +1,28 @@
+import pandas as pd
+
+# Create a sample DataFrame
+data = {
+    "Name": ["Om", "Amit", "Neha", "Riya", "Rahul"],
+    "Age": [20, 21, 22, 21, 23],
+    "Marks": [85, 90, 78, 92, 88]
+}
+
+df = pd.DataFrame(data)
+
+print("Original DataFrame:\n", df)
+
+
+filtered_df = df[df["Marks"] > 85]
+print("\nFiltered DataFrame (Marks > 85):\n", filtered_df)
+
+# Sort filtered data by Marks
+sorted_df = filtered_df.sort_values(by="Marks", ascending=False)
+print("\nSorted Filtered DataFrame (by Marks):\n", sorted_df)
+
+
+query_df = df.query("Age >= 21")
+print("\nFiltered DataFrame using query (Age >= 21):\n", query_df)
+
+# Sort queried data by Age
+sorted_query_df = query_df.sort_values(by="Age")
+print("\nSorted Query DataFrame (by Age):\n", sorted_query_df)

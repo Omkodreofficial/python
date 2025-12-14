@@ -1,0 +1,21 @@
+try:
+    with open(r'C:\Users\91853\Desktop\python practical\assignment_3\input.txt','r',encoding='utf-8') as file:
+        data=file.read()
+        linecount=data.count('\n')+1 if data else 0
+        wordcount=len(data.split())
+        charactercount=len(data)
+
+        result=(f'data : {data}' f'line count : {linecount}' f'wordcount : {wordcount}'f'character  {charactercount}')
+
+    with open(r'C:\Users\91853\Desktop\python practical\assignment_3\output.txt','w',encoding='utf-8') as file:
+        file.write(result)
+
+
+except FileNotFoundError:
+    print("file not found")
+
+except Exception as e:
+    print(e)
+
+            
+    

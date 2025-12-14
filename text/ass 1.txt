@@ -1,0 +1,20 @@
+a = 10
+b = 5
+int_sum = a + b
+
+x = 10.5
+y = 2.5
+float_div = x / y
+
+str1 = "Hello"
+str2 = "World"
+string_concat = str1 + " " + str2
+
+p = True
+q = False
+bool_and = p and q
+
+print("Integer Addition:", int_sum, "| Type:", type(int_sum))
+print("Float Division:", float_div, "| Type:", type(float_div))
+print("String Concatenation:", string_concat, "| Type:", type(string_concat))
+print("Boolean AND Operation:", bool_and, "| Type:", type(bool_and))

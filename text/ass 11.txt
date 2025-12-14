@@ -1,0 +1,55 @@
+import numpy as np
+
+# Create a 2D NumPy array
+arr = np.array([[1, 2, 3, 4, 5],
+                [6, 7, 8, 9, 10],
+                [11, 12, 13, 14, 15],
+                [16, 17, 18, 19, 20]])
+
+print("Original Array:")
+print(arr)
+
+# --- Basic Indexing ---
+print("\n--- Basic Indexing ---")
+# Access a specific element (row 1, column 2 - 0-indexed)
+element = arr[1, 2]
+print(f"Element at (1, 2): {element}")
+
+# Access an entire row
+row = arr[2, :]
+print(f"Third row: {row}")
+
+# Access an entire column
+column = arr[:, 3]
+print(f"Fourth column: {column}")
+
+# --- Slicing Operations ---
+print("\n--- Slicing Operations ---")
+# Extract a subarray (first two rows, first three columns)
+sub_array_1 = arr[:2, :3]
+print(f"Subarray (first two rows, first three columns):\n{sub_array_1}")
+
+# Extract a subarray with specific row and column ranges
+sub_array_2 = arr[0:3, 0:3]
+print(f"Subarray (rows 0-3, columns 0-3):\n{sub_array_2}")
+
+# --- Boolean Indexing ---
+print("\n--- Boolean Indexing ---")
+# Select elements greater than 10
+bool_mask = arr > 10
+filtered_elements = arr[bool_mask]
+print(f"Elements greater than 10: {filtered_elements}")
+
+# Select elements in a specific row that meet a condition
+row_condition = arr[0, arr[0, :] % 2 == 0]
+print(f"Even elements in the first row: {row_condition}")
+
+# --- Fancy Indexing ---
+print("\n--- Fancy Indexing ---")
+# Select specific rows using an array of indices
+fancy_rows = arr[[0, 3]]
+print(f"Rows at index 0 and 3:\n{fancy_rows}")
+
+# Select specific elements using arrays of row and column indices
+fancy_elements = arr[[0, 1, 3], [1, 4, 0]]
+print(f"Elements at (0,1), (1,4), and (3,0): {fancy_elements}")

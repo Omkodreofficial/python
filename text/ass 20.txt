@@ -1,0 +1,41 @@
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+
+data = sns.load_dataset("iris")  # Built-in dataset with flower measurements
+
+# Scatter Plot
+plt.figure(figsize=(6, 4))
+sns.scatterplot(x="sepal_length", y="sepal_width", hue="species", data=data, palette="Set2", s=80)
+plt.title("Scatter Plot of Sepal Length vs Width", fontsize=14)
+plt.show()
+
+# Histogram
+plt.figure(figsize=(6, 4))
+sns.histplot(data["petal_length"], bins=20, color="skyblue", kde=True)
+plt.title("Histogram of Petal Length", fontsize=14)
+plt.show()
+
+# Bar Plot
+plt.figure(figsize=(6, 4))
+sns.barplot(x="species", y="sepal_length", data=data, palette="pastel", edgecolor="black")
+plt.title("Bar Plot of Sepal Length by Species", fontsize=14)
+plt.show()
+
+#  Box Plot
+plt.figure(figsize=(6, 4))
+sns.boxplot(x="species", y="petal_width", data=data, palette="Set3")
+plt.title("Box Plot of Petal Width by Species", fontsize=14)
+plt.show()
+
+# Violin Plot
+plt.figure(figsize=(6, 4))
+sns.violinplot(x="species", y="petal_length", data=data, palette="muted")
+plt.title("Violin Plot of Petal Length by Species", fontsize=14)
+plt.show()
+
+# Pair Plot (Correlation Visualization)
+sns.pairplot(data, hue="species", palette="husl")
+plt.suptitle("Pair Plot Showing Relationships Between Variables", y=1.02, fontsize=14)
+plt.show()

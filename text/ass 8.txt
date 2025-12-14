@@ -1,0 +1,28 @@
+import sys
+!{sys.executable} -m pip install numpy --quiet
+
+import numpy as np
+
+
+list_array = np.array([1,2,3,4,5,6,7])
+
+
+zeros_array = np.zeros((3,2))
+ones_array = np.ones((3,2))
+range_array = np.arange(0,10,2)
+linspace_array = np.linspace(0, 1, 5)
+
+def show_array_info(name, arr):
+    print(f"name : {name}")
+    print(arr)
+    print("array shape : ", arr.shape)
+    print("size : ", arr.size)
+    print("number of dimensions : ", arr.ndim)
+    print("-"*40)
+
+
+show_array_info("array from list", list_array)
+show_array_info("zeros array", zeros_array)
+show_array_info("ones array", ones_array)
+show_array_info("range array", range_array)
+show_array_info("linspace array", linspace_array)

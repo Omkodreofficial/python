@@ -1,0 +1,46 @@
+import array
+import time
+
+arr = array.array('i', [10, 20, 30, 40, 50])
+lst = [10, 20, 30, 40, 50]
+
+print("Initial Array:", arr)
+print("Initial List:", lst)
+
+arr.insert(2, 25)
+print("Array After Insertion:", arr)
+
+lst.insert(2, 25)
+print("List After Insertion:", lst)
+
+
+arr.remove(40)
+print("Array After Deletion:", arr)
+
+lst.remove(40)
+print("List After Deletion:", lst)
+
+element = 30
+if element in arr:
+    # print(f"Array: {element} found at index", arr.index(element))
+    print("",element,"found at index",arr.index(element))
+else:
+    print(f"Array: {element} not found")
+
+if element in lst:
+    print(f"List: {element} fount at index", lst.index(element))
+else:
+    print(f"List: {element} not found")
+
+
+print("Iterating through array:")
+for x in arr:
+    # print(x, end=" ")
+    print(x)
+print()
+
+print("Iterating through list:")
+for x in lst:
+    print(x, end=" ")
+print()
+

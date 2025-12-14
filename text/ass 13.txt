@@ -1,0 +1,23 @@
+import pandas as pd
+
+try:
+    df = pd.read_csv(r'C:\Users\91853\Desktop\python practical\assignment_13\input_file.csv')
+    print("CSV file loaded successfully.\n")
+
+    print("First 5 rows of the DataFrame:")
+    print(df.head())
+
+    print("\nInformation about the DataFrame:")
+    print(df.info())
+
+    print("\nStatistical summary of numeric columns:")
+    print(df.describe())
+
+    df.to_csv(r'C:\Users\91853\Desktop\python practical\assignment_13\output_file.csv', index=False)
+    print("\nModified DataFrame saved to 'output_file.csv'")
+
+except FileNotFoundError:
+    print("Error: The input CSV file was not found. Please check the file path.")
+
+except Exception as e:
+    print(f"An unexpected error occurred: {e}")
